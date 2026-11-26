@@ -198,6 +198,15 @@ The project includes tests for controllers, services, repositories, security, ex
 - Additional financial analytics
 - Enhanced reporting and visualizations
 - Improved mobile responsiveness
+## Application Screenshots
+
+### Login Page
+
+![Login Page](screenshots/Login%20Page.png)
+
+### Registration Page
+
+![Registration Page](screenshots/Register%20Page.png)
 
 ## Author
 
