@@ -69,7 +69,7 @@ const toast = document.getElementById("toast");
 // BACKEND API CONFIGURATION
 // ==========================================
 
-const API_BASE_URL = "http://localhost:8080/api/transactions";
+const API_BASE_URL = "https://smart-expense-tracker-production-133daf8a.up.railway.app/api/transactions";
 
 function getAuthHeaders() {
 

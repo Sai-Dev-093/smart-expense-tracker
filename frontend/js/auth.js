@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:8080/api/auth";
+const API_URL = "https://smart-expense-tracker-production-133daf8a.up.railway.app/api/auth";
 
 // Helper function to display messages
 function showMessage(message, color) {
