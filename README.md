@@ -7,12 +7,12 @@ A full-stack expense management application built using Java, Spring Boot, MySQL
 | Component | Link |
 |---|---|
 | **Live frontend** | [Smart Expense Tracker](https://smart-expense-tracker-s91h.netlify.app/) |
-| **Backend API** | [Railway backend](https://smart-expense-tracker-production-133daf8a.up.railway.app/) |
+| **Backend API base URL** | `https://smart-expense-tracker-production-133daf8a.up.railway.app` *(API host; the root path is not a public web page and may return HTTP 401)* |
 | **API documentation** | [Swagger UI](https://smart-expense-tracker-production-133daf8a.up.railway.app/swagger-ui/index.html) |
 | **OpenAPI specification** | [OpenAPI JSON](https://smart-expense-tracker-production-133daf8a.up.railway.app/v3/api-docs) |
 | **Source code** | [GitHub repository](https://github.com/Sai-Dev-093/smart-expense-tracker) |
 
-The frontend is hosted on Netlify. The Spring Boot backend and MySQL database are hosted on Railway. Open Swagger UI to explore the available endpoints. Protected endpoints require a valid JWT obtained through the login API.
+The frontend is hosted on Netlify. The Spring Boot backend and MySQL database are hosted on Railway. The backend base URL is an API host, not a browser homepage; opening its root path directly may return HTTP 401 because application routes require authentication. Use Swagger UI to explore the API. Protected endpoints require a valid JWT obtained through the login API.
 
 ## Features
 
