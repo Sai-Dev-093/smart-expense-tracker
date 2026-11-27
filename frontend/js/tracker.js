@@ -848,7 +848,9 @@ function updateGreeting() {
 // ==========================================
 
 
+
 function updateCategoryOverview() {
+
     const totals = {
         Food: 0,
         Transport: 0,
@@ -860,17 +862,28 @@ function updateCategoryOverview() {
     let totalExpense = 0;
 
     // Calculate category-wise expenses
-    for (let i = 0; i < transactions.length; i++) {
-        const transaction = transactions[i];
+    for (const transaction of transactions) {
 
-        if (transaction.type === "Expense") {
-            const amount = Number(transaction.amount);
+        const transactionType = String(transaction.type)
+            .trim()
+            .toLowerCase();
 
-            totalExpense += amount;
+        if (transactionType !== "expense") {
+            continue;
+        }
 
-            if (totals.hasOwnProperty(transaction.category)) {
-                totals[transaction.category] += amount;
-            }
+        const transactionAmount = Number(transaction.amount) || 0;
+
+        totalExpense += transactionAmount;
+
+        // Match category without case sensitivity
+        const categoryKey = Object.keys(totals).find(
+            key => key.toLowerCase() ===
+                String(transaction.category).trim().toLowerCase()
+        );
+
+        if (categoryKey) {
+            totals[categoryKey] += transactionAmount;
         }
     }
 
@@ -890,7 +903,7 @@ function updateCategoryOverview() {
     document.getElementById("entertainmentTotal").textContent =
         `₹${totals.Entertainment.toLocaleString("en-IN")}`;
 
-    // Calculate percentage of monthly budget used
+    // Calculate monthly budget usage
     const overviewCircle =
         document.getElementById("overviewCircle");
 
@@ -898,11 +911,10 @@ function updateCategoryOverview() {
         ? Math.round((totalExpense / budget) * 100)
         : 0;
 
-    // Display percentage (actual usage)
     document.getElementById("expensePercentage").textContent =
         `${percentage}%`;
 
-    // Limit circle drawing to 100%
+    // Draw circle
     const circlePercentage = Math.min(percentage, 100);
     const angle = circlePercentage * 3.6;
 
@@ -912,6 +924,7 @@ function updateCategoryOverview() {
             #e5e7eb ${angle}deg 360deg
         )`;
 }
+
 
 
 
