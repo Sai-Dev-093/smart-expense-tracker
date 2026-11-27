@@ -1,12 +1,24 @@
 # Smart Expense Tracker
 
-A full-stack expense management application built using Java, Spring Boot, MySQL, HTML, CSS, and JavaScript. It helps users manage their daily transactions, monitor spending, set budgets, and track their financial activities.
+A full-stack expense management application built using Java, Spring Boot, MySQL, HTML, CSS, and JavaScript. It helps users manage daily transactions, monitor spending, set budgets, and track their financial activities.
+
+## Live Application
+
+| Component | Link |
+|---|---|
+| **Live frontend** | [Smart Expense Tracker](https://smart-expense-tracker-s91h.netlify.app/) |
+| **Backend API** | [Railway backend](https://smart-expense-tracker-production-133daf8a.up.railway.app/) |
+| **API documentation** | [Swagger UI](https://smart-expense-tracker-production-133daf8a.up.railway.app/swagger-ui/index.html) |
+| **OpenAPI specification** | [OpenAPI JSON](https://smart-expense-tracker-production-133daf8a.up.railway.app/v3/api-docs) |
+| **Source code** | [GitHub repository](https://github.com/Sai-Dev-093/smart-expense-tracker) |
+
+The frontend is hosted on Netlify. The Spring Boot backend and MySQL database are hosted on Railway. Open Swagger UI to explore the available endpoints. Protected endpoints require a valid JWT obtained through the login API.
 
 ## Features
 
 ### User Authentication
 - User registration and login
-- Password encryption
+- Password hashing
 - JWT-based authentication
 - Protected API endpoints
 
@@ -24,6 +36,7 @@ A full-stack expense management application built using Java, Spring Boot, MySQL
 - View financial summaries
 - Monitor income and expenses
 - Track overall financial activity
+- View category-wise expense summaries
 
 ### Backend Features
 - RESTful APIs using Spring Boot
@@ -53,11 +66,13 @@ A full-stack expense management application built using Java, Spring Boot, MySQL
 | JUnit 5 | Unit testing |
 | Mockito | Mock testing |
 | Swagger / OpenAPI | API documentation |
+| Netlify | Frontend hosting |
+| Railway | Backend and database hosting |
 
 ## Project Structure
 
 ```text
-expense-tracker/
+smart-expense-tracker/
 │
 ├── frontend/
 │   ├── css/
@@ -65,6 +80,7 @@ expense-tracker/
 │   ├── js/
 │   │   ├── auth.js
 │   │   └── tracker.js
+│   ├── index.html
 │   ├── login.html
 │   ├── register.html
 │   └── tracker.html
@@ -94,7 +110,7 @@ expense-tracker/
 
 ## Requirements
 
-Before running the application, install:
+Before running the application locally, install:
 
 - Java 17 or later
 - MySQL
@@ -111,27 +127,26 @@ cd smart-expense-tracker
 
 ### 2. Configure MySQL
 
-Start your MySQL server and create the database.
+Start your local MySQL server and create a database:
 
 ```sql
-CREATE DATABASE your_database_name;
+CREATE DATABASE expense_tracker;
 ```
 
-Use the database name configured in your `application.properties`.
+Use the database name configured in your local database URL.
 
 ### 3. Configure Environment Variables
 
-The application uses environment variables for sensitive credentials.
-
-For Windows PowerShell:
+The backend reads database credentials and the JWT signing secret from environment variables. For Windows PowerShell, set the following values in the same terminal session from which you will run Spring Boot:
 
 ```powershell
+$env:DB_URL="jdbc:mysql://localhost:3306/expense_tracker"
 $env:DB_USERNAME="root"
 $env:DB_PASSWORD="YOUR_MYSQL_PASSWORD"
-$env:JWT_SECRET="YOUR_JWT_SECRET"
+$env:JWT_SECRET="YOUR_BASE64_ENCODED_JWT_SECRET"
 ```
 
-Set these values using your own credentials. Never commit actual passwords or JWT secrets to GitHub.
+Replace the placeholders with your own values. The JWT secret must be Base64-encoded. Never commit real database passwords or JWT secrets to GitHub.
 
 ### 4. Run the Backend
 
@@ -147,33 +162,35 @@ Then start the application:
 .\mvnw.cmd spring-boot:run
 ```
 
-The backend runs on:
+The backend runs locally at:
 
 ```text
 http://localhost:8080
 ```
 
-### 5. Run the Frontend
+### 5. Run the Frontend Locally
 
 Open the `frontend` folder in VS Code and run the frontend using a local development server, such as the Live Server extension.
 
-Make sure the frontend API base URL and the backend CORS configuration match your local development setup.
+For local development, ensure the frontend API base URL points to `http://localhost:8080` and that the backend CORS configuration allows the local frontend origin. The deployed frontend uses the Railway backend URL.
 
 ## API Documentation
 
-Swagger UI is available at:
+When running locally, Swagger UI is available at:
 
 ```text
 http://localhost:8080/swagger-ui/index.html
 ```
 
-OpenAPI JSON documentation:
+The local OpenAPI JSON specification is available at:
 
 ```text
 http://localhost:8080/v3/api-docs
 ```
 
-The documentation provides details about the available REST APIs, request parameters, response formats, and authentication requirements.
+For the deployed backend, use the [live Swagger UI](https://smart-expense-tracker-production-133daf8a.up.railway.app/swagger-ui/index.html) or [live OpenAPI JSON](https://smart-expense-tracker-production-133daf8a.up.railway.app/v3/api-docs).
+
+Swagger UI documents the available REST APIs, request parameters, response formats, and authentication requirements. To test protected endpoints, register or log in to obtain a JWT, then use Swagger's **Authorize** control.
 
 ## Testing
 
@@ -194,10 +211,10 @@ The project includes tests for controllers, services, repositories, security, ex
 
 ## Future Improvements
 
-- Cloud deployment
 - Additional financial analytics
 - Enhanced reporting and visualizations
 - Improved mobile responsiveness
+
 ## Application Screenshots
 
 ### Login Page
