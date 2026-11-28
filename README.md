@@ -4,6 +4,10 @@ A full-stack expense management application built using Java, Spring Boot, MySQL
 
 ## Live Application
 
+> ⚠️ **Deployment Availability Notice**
+>
+> This project is hosted using free-tier and trial-based hosting services. Live application and API links may become temporarily unavailable or stop working when free trial credits expire or hosting providers change their free-tier policies. The source code remains available in this GitHub repository.
+
 | Component | Link |
 |---|---|
 | **Live frontend** | [Smart Expense Tracker](https://smart-expense-tracker-s91h.netlify.app/) |
